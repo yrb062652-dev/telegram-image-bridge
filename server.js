@@ -41,8 +41,10 @@ app.post("/telegram-image", async (req, res) => {
 
     const rawTgUrl = `${tgBase}/file/bot${TELEGRAM_TOKEN}/${fileData.result.file_path}`;
     const wsrvBase = "https://" + ["wsrv", "nl"].join(".");
-    const imgUrl = `${wsrvBase}/?url=${encodeURIComponent(rawTgUrl)}&w=512&output=jpg&q=65`;
+    const imgUrl = `${wsrvBase}/?url=${encodeURIComponent(rawTgUrl)}&w=400&output=jpg&q=50`;
+    
     const imgRes = await fetch(imgUrl);
+
     if (!imgRes.ok) {
       return res.status(400).json({ success: false, error: "Failed to download image" });
     }
@@ -53,7 +55,7 @@ app.post("/telegram-image", async (req, res) => {
 
     return res.json({
       success: true,
-      mimeType: imgRes.headers.get("content-type") || "image/jpeg",
+      mimeType: "image/jpeg",
       base64: base64,
       size: buffer.length
     });
