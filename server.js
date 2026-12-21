@@ -43,9 +43,6 @@ app.post("/telegram-image", async (req, res) => {
     const wsrvBase = "https://" + ["wsrv", "nl"].join(".");
     const imgUrl = `${wsrvBase}/?url=${encodeURIComponent(rawTgUrl)}&w=512&output=jpg&q=65`;
     const imgRes = await fetch(imgUrl);
-    
-    const imgRes = await fetch(imgUrl);
-
     if (!imgRes.ok) {
       return res.status(400).json({ success: false, error: "Failed to download image" });
     }
