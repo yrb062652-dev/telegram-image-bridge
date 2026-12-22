@@ -38,11 +38,7 @@ app.post("/telegram-image", async (req, res) => {
     if (fileData.result.file_size && fileData.result.file_size > MAX_IMAGE_SIZE) {
       return res.status(413).json({ success: false, error: "Image too large" });
     }
-
-    const rawTgUrl = `${tgBase}/file/bot${TELEGRAM_TOKEN}/${fileData.result.file_path}`;
-    const wsrvBase = "https://" + ["wsrv", "nl"].join(".");
-    const imgUrl = `${wsrvBase}/?url=${encodeURIComponent(rawTgUrl)}&w=400&output=jpg&q=50`;
-    
+    const imgUrl = `${tgBase}/file/bot${TELEGRAM_TOKEN}/${fileData.result.file_path}`;
     const imgRes = await fetch(imgUrl);
 
     if (!imgRes.ok) {
